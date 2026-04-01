@@ -1,0 +1,21 @@
+body {
+  background: #0d0f14;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+.card {
+  background: #151820;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+button {
+  background: #5865F2;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}

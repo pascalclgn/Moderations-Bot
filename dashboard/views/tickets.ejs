@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/style.css">
+  <title>Tickets</title>
+</head>
+<body>
+
+  <h1>🎫 Tickets</h1>
+
+  <table class="card">
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Channel ID</th>
+        <th>Status</th>
+        <th>Erstellt am</th>
+        <th>Aktion</th>
+      </tr>
+    </thead>
+    <tbody id="ticketTable"></tbody>
+  </table>
+
+  <script>
+    async function loadTickets() {
+      const token = localStorage.getItem("token");
+      const res = await fetch("/api/tickets", {
+        headers: { Authorization: "Bearer " + token }
+      });
+      const tickets = await res.json();
+
+      const table = document.getElementById("ticketTable");
+      table.innerHTML = "";
+
+      tickets.forEach(t => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${t.userId}</td>
+          <td>${t.channelId}</td>
+          <td>${t.status}</td>
+          <td>${new Date(t.createdAt).toLocaleString()}</td>
+          <td>
+            ${t.status === "open"
+              ? `<button onclick="closeTicket('${t._id}')">Schließen</button>`
+              : "—"
+            }
+          </td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    async function closeTicket(id) {
+      const token = localStorage.getItem("token");
+      await fetch("/api/tickets/close/" + id, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token }
+      });
+      loadTickets();
+    }
+
+    loadTickets();
+  </script>
+
+</body>
+</html>
